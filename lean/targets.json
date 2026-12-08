@@ -24,6 +24,30 @@
           "value": "该等式给出这个平移二项式系数行列式在所有正整数阶数下的闭式乘积。与式 (10.12) 合用，也可在对应范围内求出参数为 (7, 4, 7, −1) 的平移行列式。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders start at 1. Negative upper binomial arguments occur for some entries. Both lower indices are always at least 2.",
+        "correspondence": {
+          "conclusion": "At every admissible n, G at shifts (2, 1, 2, 0) equals the exact product displayed in equation (10.9).",
+          "correspondence": "Fin n gives the row and column ranges. Ring.choose preserves the falling factorial for negative upper arguments. Finset.Icc 1 n supplies the product indices, and all Gamma arguments use real arithmetic.",
+          "definitions": "Section 10, p. 32 defines G. Equation (1.2), p. 1 defines the generalized binomial. The product uses Euler's Gamma function.",
+          "hypotheses": "The order n is an integer with n ≥ 1. Both determinant indices are zero based and the product indices are one based.",
+          "reviewer": "site-review-0zSLfJ_WMWQj56Gwu6jey1N5W2fTsVYbvSMQ_yuml9Q",
+          "scope": "Equation (10.9) evaluates G at (2, 1, 2, 0). Equation (10.8) evaluates the distinct determinant at (3, 0, 3, 3). Equation (10.12) relates determinants of consecutive orders for n ≥ 3.",
+          "source_statement": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.9), printed and PDF page 33."
+        },
+        "dependencies": "The frozen Mathlib environment supplies generalized binomials, matrix determinants and real Gamma.",
+        "domains": "Natural orders and indices, rational matrix entries and determinant, and positive real Gamma arguments.",
+        "evidence": {
+          "audit_sha256": "16173de25440a9f85a689c3594630506d620eb0872eca9ca8341a50fb5ebee39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d57efe78244b63bd2d0f70dd4903429995297ca826ad74ee688ea9c7e106e44"
+        },
+        "nonvacuity": "Order 1 is allowed and gives the value 2. For every product index, the Gamma denominator arguments and the factor 2(2i−1) are positive.",
+        "preparer": "site-publication-604c060afc1f5af23bade7ed5a1d6d5aab17e42a",
+        "reviewer": "site-review-0zSLfJ_WMWQj56Gwu6jey1N5W2fTsVYbvSMQ_yuml9Q",
+        "source_sha256": "d6c109c531c6a13f54daa5b4771b474cc9a3be71548885785e963c0481189a91",
+        "target_digest": "6e58e3108d714a75c11bf44cf4ee0bfcc049c89362c046a1d6543dcbf82cc6f0"
+      },
       "source": {
         "authors": [
           "Christoph Koutschan",
@@ -36,7 +60,7 @@
         "revision": "604c060afc1f5af23bade7ed5a1d6d5aab17e42a",
         "sha256": "d6c109c531c6a13f54daa5b4771b474cc9a3be71548885785e963c0481189a91"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e58e3108d714a75c11bf44cf4ee0bfcc049c89362c046a1d6543dcbf82cc6f0"
     }
   }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the sole entry is 2. The entry with row 1 and column 0 uses a negative upper binomial argument.",
+      "clause": "shifted-binomial-determinant",
+      "conclusion": "Fin n and Matrix.det give the stated determinant. Its rational value is cast exactly to ℝ in the equality.",
+      "definitions": "Substitute (α, β, γ, δ) = (2, 1, 2, 0) in the determinant on p. 32. The exponent is i+1. The respective upper binomial arguments are i+4j+2 and 4j−i. Both lower arguments are 4j+2.",
+      "dependencies": "Mathlib Matrix.Determinant.Basic and RingTheory.Binomial. The definition agrees with the fixed upstream G 2 1 2 0 by a compiled entrywise proof.",
+      "hypotheses": "Use a positive integer matrix order, represented in Lean by n : ℕ with 1 ≤ n.",
+      "nonvacuity": "The range contains n = 1, and Fin n has the required size at every admissible order.",
+      "quantifiers": "For each order n, both row and column run independently from 0 through n−1.",
+      "scope_and_credit": "The p. 32 family specializes to the left side of (10.9). Equation (10.12) uses the same determinant in a separate relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For i = 1 and j = 0, the second term is choose(−1, 2) = 1.",
+      "clause": "generalized-binomial",
+      "conclusion": "The expression agrees with equation (1.2) for every argument appearing in the determinant.",
+      "definitions": "For rational x and a natural p, Ring.choose is the falling factorial divided by p!. The second upper argument is computed in ℚ, so a negative integer value is preserved.",
+      "dependencies": "Mathlib RingTheory.Binomial, including Ring.descPochhammer_eq_factorial_smul_choose.",
+      "hypotheses": "Both terms have p = 4j+2 ≥ 2, so equation (1.2) uses its nonnegative branch.",
+      "nonvacuity": "The factorial denominator is positive for every lower index in the claim.",
+      "quantifiers": "The same generalized binomial convention applies to both terms at every row and column.",
+      "scope_and_credit": "Equation (1.2), p. 1 of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For i = 1 the fractional arguments both equal 3/4, and the first factor evaluates to 2.",
+      "clause": "gamma-product",
+      "conclusion": "Finset.Icc 1 n and Real.Gamma give precisely the right side of (10.9).",
+      "definitions": "The Γ arguments are 6i−1 and (i+2)/4 in the numerator, and 5i−1 and (5i−2)/4 in the denominator. The remaining denominator factor is 2(2i−1). Lean casts i to ℝ before subtraction and division.",
+      "dependencies": "Mathlib Analysis.SpecialFunctions.Gamma.Basic and finite products.",
+      "hypotheses": "The product index satisfies i ≥ 1, which makes the Γ arguments and 2(2i−1) positive.",
+      "nonvacuity": "Each admissible order has at least one product factor and the denominator is nonzero throughout.",
+      "quantifiers": "For each n ≥ 1 multiply the factors at all i from 1 through n inclusive.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler, and Michael J. Schlosser proposed (10.9) in arXiv:2401.08481v1 (16 January 2024). Qipin Chen, Shane Chern, and Atsuro Yoshida prove the full evaluation in arXiv:2507.15665v2, Theorem 5.1, equation (5.1), with proof in §5.2 and the electronic supplement for (5.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both orders 1 and 2 are included. Order 0 lies outside the original range.",
+      "clause": "identity-all-positive-orders",
+      "conclusion": "The equality is the entire equation (10.9).",
+      "definitions": "The left side is the rational determinant embedded in ℝ. The right side is the explicit real Gamma product.",
+      "dependencies": "The target elaborates with Lean 4.35.0 and the frozen Mathlib revision.",
+      "hypotheses": "The only order condition is 1 ≤ n. The four shifts are fixed and have no additional parameters.",
+      "nonvacuity": "The natural number 1 witnesses the hypothesis, with equal values 2 on both sides.",
+      "quantifiers": "The proposition asserts the equality for every positive integer n.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler, and Michael J. Schlosser proposed (10.9) in arXiv:2401.08481v1 (16 January 2024). Qipin Chen, Shane Chern, and Atsuro Yoshida prove the full evaluation in arXiv:2507.15665v2, Theorem 5.1, equation (5.1), with proof in §5.2 and the electronic supplement for (5.1).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d57efe78244b63bd2d0f70dd4903429995297ca826ad74ee688ea9c7e106e44",
+  "repository": "lean4human/L4H-20261208-110026-CF9E-KoutschanKrattenthalerSchlosserProduct109",
+  "reviewer_operation": "site-review-0zSLfJ_WMWQj56Gwu6jey1N5W2fTsVYbvSMQ_yuml9Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The published English and Chinese statements and the frozen manuscript agree with the positive-order range, matrix entries, and all factors of equation (10.9). The official Target.lean agrees byte for byte with the accepted publication and compiles in its frozen Lean environment. The original paper states the identity as Conjecture 23. The later Theorem 5.1, equation (5.1), gives the full written evaluation with the same matrix and product. The fixed TrureTuring theorem independently verified here establishes the adjacent equation (10.12), a shifted determinant relation, and supplies no Gamma evaluation.",
+  "source_digest": "d6c109c531c6a13f54daa5b4771b474cc9a3be71548885785e963c0481189a91",
+  "target_id": "proposition"
+}

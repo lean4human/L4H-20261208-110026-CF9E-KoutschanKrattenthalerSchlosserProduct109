@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n\\ge1$, define\n\n$$\nG_{2,1,2,0}(n)=\n\\det_{0\\le i,j\\le n-1}\n\\left(2^{i+1}\\binom{i+4j+2}{4j+2}+\\binom{4j-i}{4j+2}\\right).\n$$",
+      "id": "shifted-binomial-determinant",
+      "lean_fragment": "noncomputable def KKS109.shiftedDet (n : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin n =>\n    let k := 4 * j.val + 2\n    (2 : ℚ) ^ (i.val + 1) * Ring.choose ((i.val : ℚ) + 4 * (j.val : ℚ) + 2) k\n      + Ring.choose (4 * (j.val : ℚ) - (i.val : ℚ)) k).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row and column indices start at zero. For an integer $p$, use the generalized binomial coefficient of equation (1.2).\n\n$$\n\\binom{x}{p}=\\frac{1}{p!}\\prod_{r=0}^{p-1}(x-r)\\qquad (p\\ge0).\n$$\n\nThe empty product equals $1$, and $\\binom{x}{p}=0$ for $p<0$. In this determinant $x$ can be negative, and $p=4j+2$. Here $\\Gamma$ is the Euler gamma function evaluated at positive real arguments.",
+      "id": "generalized-binomial",
+      "lean_fragment": "let k := 4 * j.val + 2\n    (2 : ℚ) ^ (i.val + 1) * Ring.choose ((i.val : ℚ) + 4 * (j.val : ℚ) + 2) k\n      + Ring.choose (4 * (j.val : ℚ) - (i.val : ℚ)) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every such $n$,\n\n$$\nG_{2,1,2,0}(n)=\n\\prod_{i=1}^{n}\n\\frac{\\Gamma(6i-1)\\,\\Gamma\\!\\left(\\frac{i+2}{4}\\right)}\n{2(2i-1)\\,\\Gamma(5i-1)\\,\\Gamma\\!\\left(\\frac{5i-2}{4}\\right)}.\n$$",
+      "id": "gamma-product",
+      "lean_fragment": "noncomputable def KKS109.gammaProduct (n : ℕ) : ℝ :=\n  ∏ i ∈ Finset.Icc 1 n,\n    let x : ℝ := i\n    (Real.Gamma (6 * x - 1) * Real.Gamma ((x + 2) / 4)) /\n      (2 * (2 * x - 1) * Real.Gamma (5 * x - 1) * Real.Gamma ((5 * x - 2) / 4))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every such $n$,",
+      "id": "identity-all-positive-orders",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (KKS109.shiftedDet n : ℝ) = KKS109.gammaProduct n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-604c060afc1f5af23bade7ed5a1d6d5aab17e42a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the exact Gamma product for the determinant at shifts (2, 1, 2, 0).",
+      "credit": "Christoph Koutschan, Christian Krattenthaler, and Michael J. Schlosser proposed (10.9) in arXiv:2401.08481v1 (16 January 2024). Qipin Chen, Shane Chern, and Atsuro Yoshida prove the full evaluation in arXiv:2507.15665v2, Theorem 5.1, equation (5.1), with proof in §5.2 and the electronic supplement for (5.1).",
+      "motivation": "Section 10 studies closed product evaluations for binomial determinants with column shift 4j. Equation (10.9) evaluates one fixed member at all positive orders.",
+      "statement": "For an integer $n\\ge1$, define\n\n$$\nG_{2,1,2,0}(n)=\n\\det_{0\\le i,j\\le n-1}\n\\left(2^{i+1}\\binom{i+4j+2}{4j+2}+\\binom{4j-i}{4j+2}\\right).\n$$\n\nProve that for every such $n$,\n\n$$\nG_{2,1,2,0}(n)=\n\\prod_{i=1}^{n}\n\\frac{\\Gamma(6i-1)\\,\\Gamma\\!\\left(\\frac{i+2}{4}\\right)}\n{2(2i-1)\\,\\Gamma(5i-1)\\,\\Gamma\\!\\left(\\frac{5i-2}{4}\\right)}.\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23, equation (10.9), on the determinant G₂,₁,₂,₀"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标给出位移参数 (2, 1, 2, 0) 的行列式及原文的完整 Gamma 乘积。",
+      "credit": "Christoph Koutschan、Christian Krattenthaler 与 Michael J. Schlosser 于 2024 年 1 月 16 日提出式 (10.9)。Qipin Chen、Shane Chern 与 Atsuro Yoshida 在 arXiv:2507.15665v2 的定理 5.1 式 (5.1) 给出全部正整数阶的书面证明，证明见第 5.2 节及对应电子补充材料。",
+      "motivation": "论文第 10 节研究矩阵元含列位移 4j 的二项式系数行列式，式 (10.9) 给出其中一个固定行列式族在所有正整数阶的乘积。",
+      "statement": "对整数 $n\\ge1$，定义\n\n$$\nG_{2,1,2,0}(n)=\n\\det_{0\\le i,j\\le n-1}\n\\left(2^{i+1}\\binom{i+4j+2}{4j+2}+\\binom{4j-i}{4j+2}\\right).\n$$\n\n证明对每个这样的 $n$ 都有\n\n$$\nG_{2,1,2,0}(n)=\n\\prod_{i=1}^{n}\n\\frac{\\Gamma(6i-1)\\,\\Gamma\\!\\left(\\frac{i+2}{4}\\right)}\n{2(2i-1)\\,\\Gamma(5i-1)\\,\\Gamma\\!\\left(\\frac{5i-2}{4}\\right)}.\n$$",
+      "title": "Koutschan、Krattenthaler 与 Schlosser 猜想 23 式 (10.9) 的行列式 G₂,₁,₂,₀ 求值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-110026-CF9E-KoutschanKrattenthalerSchlosserProduct109",
+  "review_scope": {
+    "boundary_cases": "Orders start at 1. Negative upper binomial arguments occur for some entries. Both lower indices are always at least 2.",
+    "correspondence": {
+      "conclusion": "At every admissible n, G at shifts (2, 1, 2, 0) equals the exact product displayed in equation (10.9).",
+      "correspondence": "Fin n gives the row and column ranges. Ring.choose preserves the falling factorial for negative upper arguments. Finset.Icc 1 n supplies the product indices, and all Gamma arguments use real arithmetic.",
+      "definitions": "Section 10, p. 32 defines G. Equation (1.2), p. 1 defines the generalized binomial. The product uses Euler's Gamma function.",
+      "hypotheses": "The order n is an integer with n ≥ 1. Both determinant indices are zero based and the product indices are one based.",
+      "reviewer": "site-review-0zSLfJ_WMWQj56Gwu6jey1N5W2fTsVYbvSMQ_yuml9Q",
+      "scope": "Equation (10.9) evaluates G at (2, 1, 2, 0). Equation (10.8) evaluates the distinct determinant at (3, 0, 3, 3). Equation (10.12) relates determinants of consecutive orders for n ≥ 3.",
+      "source_statement": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.9), printed and PDF page 33."
+    },
+    "dependencies": "The frozen Mathlib environment supplies generalized binomials, matrix determinants and real Gamma.",
+    "domains": "Natural orders and indices, rational matrix entries and determinant, and positive real Gamma arguments.",
+    "nonvacuity": "Order 1 is allowed and gives the value 2. For every product index, the Gamma denominator arguments and the factor 2(2i−1) are positive.",
+    "preparer": "site-publication-604c060afc1f5af23bade7ed5a1d6d5aab17e42a",
+    "reviewer": "site-review-0zSLfJ_WMWQj56Gwu6jey1N5W2fTsVYbvSMQ_yuml9Q",
+    "source_sha256": "d6c109c531c6a13f54daa5b4771b474cc9a3be71548885785e963c0481189a91",
+    "target_digest": "6e58e3108d714a75c11bf44cf4ee0bfcc049c89362c046a1d6543dcbf82cc6f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Koutschan",
+      "Christian Krattenthaler",
+      "Michael J. Schlosser"
+    ],
+    "locator": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.9), p. 33. The determinant is defined on p. 32 and the binomial convention in equation (1.2), p. 1.",
+    "path": "README.md",
+    "prior_credit": "Koutschan, Krattenthaler, and Schlosser proposed the product evaluation in equation (10.9). Qipin Chen, Shane Chern, and Atsuro Yoshida prove the full identity for every n ≥ 1 in arXiv:2507.15665v2, Theorem 5.1, equation (5.1), with proof in §5.2 and the associated supplementary computations. TrureTuring’s D5.S1.Recurrence.Algebraic.KoutschanKrattenthalerSchlosserShiftedG.result proves the related determinant identity (10.12).",
+    "revision": "604c060afc1f5af23bade7ed5a1d6d5aab17e42a",
+    "sha256": "d6c109c531c6a13f54daa5b4771b474cc9a3be71548885785e963c0481189a91"
+  },
+  "source_digest": "d6c109c531c6a13f54daa5b4771b474cc9a3be71548885785e963c0481189a91",
+  "sources": {
+    "README.md": {
+      "sha256": "d6c109c531c6a13f54daa5b4771b474cc9a3be71548885785e963c0481189a91"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.Binomial\n\n/-- The determinant from Section 10 at shifts (2, 1, 2, 0). The lower binomial\nindex is always nonnegative. The upper argument is rational and can be negative. -/\nnoncomputable def KKS109.shiftedDet (n : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin n =>\n    let k := 4 * j.val + 2\n    (2 : ℚ) ^ (i.val + 1) * Ring.choose ((i.val : ℚ) + 4 * (j.val : ℚ) + 2) k\n      + Ring.choose (4 * (j.val : ℚ) - (i.val : ℚ)) k).det\n\n/-- The real Gamma product on the right of equation (10.9). -/\nnoncomputable def KKS109.gammaProduct (n : ℕ) : ℝ :=\n  ∏ i ∈ Finset.Icc 1 n,\n    let x : ℝ := i\n    (Real.Gamma (6 * x - 1) * Real.Gamma ((x + 2) / 4)) /\n      (2 * (2 * x - 1) * Real.Gamma (5 * x - 1) * Real.Gamma ((5 * x - 2) / 4))\n\n/-- Koutschan, Krattenthaler and Schlosser, Conjecture 23, equation (10.9). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (KKS109.shiftedDet n : ℝ) = KKS109.gammaProduct n\n",
+    "state": "preparing",
+    "target_digest": "6e58e3108d714a75c11bf44cf4ee0bfcc049c89362c046a1d6543dcbf82cc6f0"
+  },
+  "target_id": "proposition"
+}
