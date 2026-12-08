@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-110026-CF9E-KoutschanKrattenthalerSchlosserProduct109",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge1$, define\n\n$$\nG_{2,1,2,0}(n)=\n\\det_{0\\le i,j\\le n-1}\n\\left(2^{i+1}\\binom{i+4j+2}{4j+2}+\\binom{4j-i}{4j+2}\\right).\n$$\n\nProve that for every such $n$,\n\n$$\nG_{2,1,2,0}(n)=\n\\prod_{i=1}^{n}\n\\frac{\\Gamma(6i-1)\\,\\Gamma\\!\\left(\\frac{i+2}{4}\\right)}\n{2(2i-1)\\,\\Gamma(5i-1)\\,\\Gamma\\!\\left(\\frac{5i-2}{4}\\right)}.\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23, equation (10.9), on the determinant G₂,₁,₂,₀",
+          "value": "The identity gives a closed product for the shifted binomial determinant at every positive order. Together with equation (10.12), it also gives a product for the shifted determinant at parameters (7, 4, 7, −1) in the corresponding range."
+        },
+        "zh": {
+          "statement": "对整数 $n\\ge1$，定义\n\n$$\nG_{2,1,2,0}(n)=\n\\det_{0\\le i,j\\le n-1}\n\\left(2^{i+1}\\binom{i+4j+2}{4j+2}+\\binom{4j-i}{4j+2}\\right).\n$$\n\n证明对每个这样的 $n$ 都有\n\n$$\nG_{2,1,2,0}(n)=\n\\prod_{i=1}^{n}\n\\frac{\\Gamma(6i-1)\\,\\Gamma\\!\\left(\\frac{i+2}{4}\\right)}\n{2(2i-1)\\,\\Gamma(5i-1)\\,\\Gamma\\!\\left(\\frac{5i-2}{4}\\right)}.\n$$",
+          "title": "Koutschan、Krattenthaler 与 Schlosser 猜想 23 式 (10.9) 的行列式 G₂,₁,₂,₀ 求值",
+          "value": "该等式给出这个平移二项式系数行列式在所有正整数阶数下的闭式乘积。与式 (10.12) 合用，也可在对应范围内求出参数为 (7, 4, 7, −1) 的平移行列式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.9), p. 33. The determinant is defined on p. 32 and the binomial convention in equation (1.2), p. 1.",
+        "path": "README.md",
+        "prior_credit": "Koutschan, Krattenthaler, and Schlosser proposed the product evaluation in equation (10.9). Qipin Chen, Shane Chern, and Atsuro Yoshida prove the full identity for every n ≥ 1 in arXiv:2507.15665v2, Theorem 5.1, equation (5.1), with proof in §5.2 and the associated supplementary computations. TrureTuring’s D5.S1.Recurrence.Algebraic.KoutschanKrattenthalerSchlosserShiftedG.result proves the related determinant identity (10.12).",
+        "revision": "604c060afc1f5af23bade7ed5a1d6d5aab17e42a",
+        "sha256": "d6c109c531c6a13f54daa5b4771b474cc9a3be71548885785e963c0481189a91"
+      },
+      "state": "preparing",
+      "target_digest": "6e58e3108d714a75c11bf44cf4ee0bfcc049c89362c046a1d6543dcbf82cc6f0"
+    }
+  }
 }
